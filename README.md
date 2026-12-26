@@ -6,7 +6,7 @@ How fast can a Mac generate an image with the 4-bit model? Compare timed runs on
 
 Want to change something? Fork it and open a pull request. If it works in the browser, it merges by itself and is live a couple of minutes later. More in [AGENTS.md](AGENTS.md).
 
-This is the timing chart from the post, with every run behind it. The scripts that made the images aren’t here.
+This is the timing chart from the post, with every run behind it and the scripts that made the images.
 
 ## Where things are
 
@@ -17,6 +17,7 @@ Plain JavaScript. No build step.
 | `app.js` | the chart, the pictures and the run details |
 | `timings.json` | every timed run, its settings and a hash of its pixels |
 | `*.png` | the image each run made from the same prompt and seed |
+| `tools/qwen/` | the scripts that speed up the model, time it and compare the pixels. Start with [its README](tools/qwen/README.md) |
 
 Each time averages two runs after a warm-up, at 1024 × 1024 with seed 42. A picture is only shown if its hash matches the timed run, so new timings need new images.
 
