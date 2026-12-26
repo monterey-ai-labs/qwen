@@ -1,0 +1,132 @@
+{
+ "model": "Qwen Image 2.1 Turbo",
+ "hardware": "M5 Pro · 64 GB",
+ "format": "MLX · 4-bit",
+ "prompt": "A sunlit still life photograph of one shiny red ceramic mug beside a whole yellow lemon and a sprig of rosemary on a wooden kitchen table. Soft natural shadows, blue plaster wall.",
+ "results": [
+  {
+   "name": "Baseline",
+   "mode": "baseline",
+   "at": 1797853759260,
+   "seconds": 22.261072917026468,
+   "width": 1024,
+   "height": 1024,
+   "steps": 8,
+   "seed": 42,
+   "pixels": "82b10f5dd9e42b9d3c482a6fef680bf5f68e1c44e8c0df67f08c5987b3d2b258",
+   "decode": 2.662575291993562,
+   "cold": 23.081121083989274,
+   "warm1": 22.302189959038515,
+   "warm2": 22.21995587501442,
+   "peakMemoryBytes": 24208772822
+  },
+  {
+   "name": "Optimized",
+   "mode": "optimized",
+   "at": 1797851194110,
+   "seconds": 20.790819166519213,
+   "width": 1024,
+   "height": 1024,
+   "steps": 8,
+   "seed": 42,
+   "pixels": "d945ae05b8c2a2a148b7b57e79ebbaa0ff0600d477452614459e8b45eabd2c1b",
+   "decode": 1.4021768749807961,
+   "cold": 20.949695833027363,
+   "warm1": 20.744333375012502,
+   "warm2": 20.837304958025925,
+   "peakMemoryBytes": 15885306310,
+   "pixelMatch": false
+  }
+ ],
+ "presets": {
+  "baselinePixels": "82b10f5dd9e42b9d3c482a6fef680bf5f68e1c44e8c0df67f08c5987b3d2b258",
+  "baselineWarm1": 22.302189959038515,
+  "baselineWarm2": 22.21995587501442,
+  "exact": {
+   "name": "Exact",
+   "mode": "exact",
+   "steps": 8,
+   "cold": 22.300558832997922,
+   "warm1": 21.733611499948893,
+   "warm2": 22.181550375011284,
+   "seconds": 21.95758093748009,
+   "pixels": "82b10f5dd9e42b9d3c482a6fef680bf5f68e1c44e8c0df67f08c5987b3d2b258",
+   "decode": 2.140791167039424,
+   "at": 1797853829616,
+   "peakMemoryBytes": 24344725470,
+   "pairs": [
+    {
+     "label": "still-life",
+     "baseline": 22.072081584017724,
+     "exact": 21.35393700003624
+    },
+    {
+     "label": "bird",
+     "baseline": 21.98862504097633,
+     "exact": 21.373094084032346
+    },
+    {
+     "label": "poster",
+     "baseline": 22.235230249993037,
+     "exact": 21.509100791998208
+    },
+    {
+     "label": "rain",
+     "baseline": 22.320798250031658,
+     "exact": 21.638450375001412
+    },
+    {
+     "label": "studio",
+     "baseline": 22.649171875033062,
+     "exact": 21.751190749986563
+    },
+    {
+     "label": "landscape",
+     "baseline": 22.56884733401239,
+     "exact": 21.83662454097066
+    }
+   ]
+  },
+  "rows": [
+   {
+    "name": "Standard",
+    "mode": "stock4",
+    "steps": 4,
+    "cold": 13.48864512500586,
+    "warm1": 13.701656999997795,
+    "warm2": 12.59982033300912,
+    "seconds": 13.150738666503457,
+    "pixels": "cc326a0a509d00934fa392e8a68971587c92ae8f058c55c053eadb48a78c5a7c",
+    "decode": 3.535420542000793,
+    "at": 1797851088755,
+    "peakMemoryBytes": 24208772770
+   },
+   {
+    "name": "Fast",
+    "mode": "fast",
+    "steps": 4,
+    "cold": 12.376070166996215,
+    "warm1": 11.090653124963865,
+    "warm2": 11.142720790987369,
+    "seconds": 11.116686957975617,
+    "pixels": "46e771f1389a7bf66c33726223d39663d6db80d8cd87517d8a70567eb7a54911",
+    "decode": 1.3713017499540001,
+    "at": 1797851127476,
+    "peakMemoryBytes": 15885306314
+   },
+   {
+    "name": "Preview",
+    "mode": "preview",
+    "steps": 3,
+    "cold": 8.935940166993532,
+    "warm1": 8.566265791014303,
+    "warm2": 8.654618999978993,
+    "seconds": 8.610442395496648,
+    "pixels": "297854a899a3d5c1fff199ea4b40547c9115a970d5d59f0fbd66fd04e158be38",
+    "decode": 1.3796864999458194,
+    "at": 1797851224077,
+    "peakMemoryBytes": 15885308882
+   }
+  ]
+ }
+}

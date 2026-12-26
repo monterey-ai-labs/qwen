@@ -2,6 +2,27 @@
 
 How fast can a Mac generate an image with the 4-bit model? Compare timed runs on an M5 Pro.
 
-**[See it on OpenToken](https://opentoken2.vercel.app/p/qwen)**
+**[Open it](https://opentoken-projects.vercel.app/qwen/)** · **[On OpenToken](https://opentoken2.vercel.app/p/qwen)**
 
-There’s no code here yet. The first pull request decides what people open on OpenToken. Fork it, change something and open a pull request. If it works in the browser, it merges by itself and is live a couple of minutes later. More in [AGENTS.md](AGENTS.md).
+Want to change something? Fork it and open a pull request. If it works in the browser, it merges by itself and is live a couple of minutes later. More in [AGENTS.md](AGENTS.md).
+
+This is the timing chart from the post, with every run behind it. The scripts that made the images aren’t here.
+
+## Where things are
+
+Plain JavaScript. No build step.
+
+| | |
+|---|---|
+| `app.js` | the chart, the pictures and the run details |
+| `timings.json` | every timed run, its settings and a hash of its pixels |
+| `*.png` | the image each run made from the same prompt and seed |
+
+Each time averages two runs after a warm-up, at 1024 × 1024 with seed 42. A picture is only shown if its hash matches the timed run, so new timings need new images.
+
+## Sources
+
+The code is MIT.
+
+- The images were made on the Mac with Qwen Image 2.1 Turbo, a model by the Qwen team. The model isn’t included and has its own licence.
+- `lib/`: [Preact](https://preactjs.com), MIT. The icons in `icons.js` are from [Lucide](https://lucide.dev), ISC.

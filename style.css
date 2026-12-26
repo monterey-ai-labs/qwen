@@ -1,0 +1,297 @@
+:root {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #fff;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+.auditBox {
+  --ink: #101925;
+  --sub: #617182;
+  --border: #e4e9ef;
+  --blue: #1564ce;
+  --green: #00805c;
+  font:
+    500 14px/1.4 Geist,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  margin: 20px 0 26px;
+}
+.auditBox button {
+  font: inherit;
+  color: inherit;
+}
+.auditBox button:focus-visible,
+.auditBox a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.auditBox a {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  color: #145fbe;
+  text-decoration: none;
+  font-weight: 570;
+}
+.auditBox a:hover {
+  text-decoration: underline;
+}
+@keyframes drawReturns {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -2% -10% 0);
+  }
+}
+.qwenBox {
+  --violet: #6142cc;
+}
+.qwenHeadline,
+.qwenHeadline strong,
+.qwenUnits {
+  display: flex;
+  align-items: center;
+}
+.qwenHeadline {
+  gap: clamp(10px, 5cqw, 40px);
+  margin: 2px 0 14px;
+}
+.qwenHeadline span,
+.qwenSetting,
+.qwenReview p,
+.qwenReview dt {
+  color: var(--sub);
+  font-size: clamp(12px, 3.7cqw, 14px);
+  font-weight: 490;
+}
+.qwenHeadline strong {
+  font-size: clamp(24px, 7.8cqw, 40px);
+  letter-spacing: -0.047em;
+  line-height: 1.1;
+  gap: 4px;
+  align-items: baseline;
+  margin-top: 2px;
+}
+.qwenHeadline small {
+  font-size: 0.61em;
+  font-weight: 540;
+  letter-spacing: -0.025em;
+}
+.qwenHeadline .qwenChange {
+  display: flex;
+  flex-direction: column;
+  color: var(--green);
+  text-align: left;
+  line-height: 1.25;
+}
+.qwenHeadline .qwenChange b {
+  font-size: clamp(15px, 5.4cqw, 23px);
+  letter-spacing: -0.03em;
+}
+.qwenHeadline .qwenChange span {
+  font-size: clamp(11px, 3.7cqw, 13px);
+  color: inherit;
+}
+.qwenHeadline .slower {
+  color: #995613;
+}
+.qwenUnits {
+  margin-left: auto;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f0f3f8;
+  flex: none;
+}
+.qwenUnits button {
+  min-width: 27px;
+  padding: 5px 4px;
+  font-size: 12px;
+  font-weight: 560;
+  color: #566375;
+  border-radius: 6px;
+}
+.qwenUnits [aria-pressed="true"] {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 3px #1d2c4321;
+}
+.qwenBars {
+  display: grid;
+  gap: 12px;
+}
+.qwenBars button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  text-align: left;
+  gap: 5px;
+  font-size: clamp(12px, 4cqw, 15px);
+}
+.qwenBars button b {
+  font-weight: 640;
+}
+.qwenBars button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qwenBars button div {
+  grid-column: 1/-1;
+  background: #f0f3f8;
+  border-radius: 4px;
+  overflow: hidden;
+  height: clamp(9px, 3cqw, 15px);
+}
+.qwenBars button i {
+  display: block;
+  border-radius: 4px;
+  height: 100%;
+  background: #8fa2b7;
+}
+.qwenBars .turbo i {
+  background: var(--violet);
+}
+.qwenBars .turbo b {
+  color: var(--violet);
+}
+.qwenBars button:hover,
+.qwenBars button[aria-pressed="true"] span {
+  font-weight: 640;
+}
+.qwenSetting {
+  margin-top: 11px;
+  font-size: 12px;
+}
+.qwenReview {
+  margin-top: 18px;
+}
+.qwenReview dl {
+  margin: 10px 0;
+}
+.qwenReview dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.qwenReview dd {
+  font-weight: 560;
+  text-align: right;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qwenBox .qwenReview button {
+  color: #145fbe;
+  font-size: 13px;
+  font-weight: 580;
+}
+@container (max-width:270px) {
+  .qwenHeadline {
+    flex-wrap: wrap;
+  }
+}
+.qwenHeadline[data-unit="ms"] {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.qwenHeadline[data-unit="ms"] strong {
+  font-size: clamp(18px, 6.1cqw, 35px);
+}
+.qwenBox a.qwenSample {
+  display: block;
+  border-radius: 12px;
+  margin: 0 0 13px;
+  border: 1px solid #1111;
+  overflow: hidden;
+  position: relative;
+}
+.qwenSample img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 58cqw, 420px);
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+.qwenSample span {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  border-radius: 6px;
+  background: #141713c9;
+  color: white;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.qwenNotes {
+  margin: 14px 0;
+  font-size: 13px;
+}
+.qwenNotes summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.qwenNotes a {
+  display: inline;
+}
+.qwenPairs {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.qwenPairs :is(td, th) {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.qwenPairs th:first-child {
+  text-align: left;
+}
+.qwenPairs tbody th {
+  font-weight: 400;
+}
+.qwenPairs tfoot {
+  font-weight: 600;
+}
+.qwenSamples {
+  display: flex;
+  gap: 10px;
+}
+.qwenSamples a.qwenSample {
+  flex: 1;
+}
+@container (max-width:385px) {
+  .qwenSamples {
+    gap: 5px;
+  }
+  .qwenHeadline {
+    flex-wrap: wrap;
+  }
+}
