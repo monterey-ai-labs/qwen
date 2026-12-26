@@ -22,7 +22,7 @@ Each time averages two runs after a warm-up, at 1024 × 1024 with seed 42. A pic
 
 ## Sources
 
-The code is MIT.
+The code is MIT. The images aren’t covered by that.
 
-- The images were made on the Mac with Qwen Image 2.1 Turbo, a model by the Qwen team. The model isn’t included and has its own licence.
+- The images were made on the Mac with Qwen Image 2.1 Turbo, a model by the Qwen team. The model isn’t included. Its [research licence](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE) covers research and evaluation only, so don’t use the images commercially without checking it.
 - `lib/`: [Preact](https://preactjs.com), MIT. The icons in `icons.js` are from [Lucide](https://lucide.dev), ISC.
