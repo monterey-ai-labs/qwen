@@ -2,6 +2,25 @@
 
 Run from the root of this repo on Apple Silicon. This is an offline inference experiment once the files are prepared. The [Qwen research license](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE) limits use to research or evaluation without a separate commercial license. The weights aren’t in this repo.
 
+## Retested on December 26, 2026
+
+A fresh copy of this repo on the same M5 Pro made the published image in all six modes, pixel for pixel. This time the Mac was on battery and slowed by about a quarter as it warmed up, so times from different modes run one after another aren’t comparable. `alternate.py` and `paired.py` switch between versions on every prompt instead.
+
+**Fast took half the time: 13.74 seconds per image, down from 27.63 (2.01×).** It does four steps instead of eight, so the picture changes.
+
+| Prompt | Original | Fast | Speed |
+| --- | ---: | ---: | ---: |
+| Kingfisher | 27.00 | 13.50 | 2.00× |
+| Alps poster | 27.74 | 13.47 | 2.06× |
+| Rainy street | 28.15 | 14.26 | 1.97× |
+| **Mean** | **27.63** | **13.74** | **2.01×** |
+
+**Exact was 1.04× faster over six prompts**, 28.44 seconds against 29.47. It was quicker on every prompt, and every step and pixel matched.
+
+```sh
+.local/qwen/venv/bin/python tools/qwen/alternate.py
+```
+
 ## Exact results on the M5 Pro
 
 The 4-bit model generated a 1024 × 1024 image in **21.58 seconds** on average, down from **22.31 seconds** over six prompts. That is **1.03×**. The twofold target would require 11.15 seconds. Every output matched the baseline at all eight sampling steps, at the decoder’s full precision and in the saved RGB pixels.

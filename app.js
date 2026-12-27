@@ -73,7 +73,7 @@ const time = new Intl.DateTimeFormat('en-US', {
   minute: '2-digit',
 })
 
-function ExactPairs({ pairs, unit }) {
+function Pairs({ pairs, mode, name, unit, note }) {
   const mean = (mode) => pairs.reduce((sum, pair) => sum + pair[mode], 0) / pairs.length
   return h(
     'details',
@@ -84,13 +84,13 @@ function ExactPairs({ pairs, unit }) {
       'Check across ',
       pairs.length,
       ' prompts · ',
-      decimals(mean('baseline') / mean('exact')),
+      decimals(mean('baseline') / mean(mode)),
       '×',
     ),
     h(
       'p',
       null,
-      'We ran each prompt once per version, alternating which went first. The results matched at every step and in every saved pixel.',
+      'We ran each prompt once per version, alternating which went first. ' + note,
     ),
     h(
       'table',
@@ -103,7 +103,7 @@ function ExactPairs({ pairs, unit }) {
           null,
           h('th', null, 'Subject'),
           h('th', null, 'Original (', unit, ')'),
-          h('th', null, 'Exact (', unit, ')'),
+          h('th', null, name, ' (', unit, ')'),
         ),
       ),
       h(
@@ -115,7 +115,7 @@ function ExactPairs({ pairs, unit }) {
             { key: pair.label },
             h('th', { scope: 'row' }, subjects[pair.label]),
             h('td', null, elapsed(pair.baseline, unit)),
-            h('td', null, elapsed(pair.exact, unit)),
+            h('td', null, elapsed(pair[mode], unit)),
           ),
         ),
       ),
@@ -127,7 +127,7 @@ function ExactPairs({ pairs, unit }) {
           null,
           h('th', { scope: 'row' }, 'Mean'),
           h('td', null, elapsed(mean('baseline'), unit)),
-          h('td', null, elapsed(mean('exact'), unit)),
+          h('td', null, elapsed(mean(mode), unit)),
         ),
       ),
     ),
@@ -139,15 +139,17 @@ function Timings({ q, compact }) {
   const [selected, choose] = useState(null)
   const { baseline, optimized, exact, paired } = qwenComparison(q)
   const short = paired ? qwenPresets(baseline, presets) : []
+  const fast = short.find((r) => r.mode === 'fast')
   const rows = paired
     ? compact
-      ? [baseline, exact || optimized]
+      ? [baseline, exact || optimized, fast].filter(Boolean)
       : [baseline, exact, optimized, ...short].filter(Boolean)
     : q.results
-  const row = rows.find((r) => r.name === selected) || exact || (paired && optimized) || rows.at(-1)
+  const row = rows.find((r) => r.name === selected) || fast || exact || (paired && optimized) || rows.at(-1)
   const shortened = paired && row.steps !== baseline.steps
   const improved = paired && row.seconds < baseline.seconds
-  const images = compact || !paired || row === baseline || row === exact ? [row] : [baseline, row]
+  // A shorter schedule changes the picture, so always show it beside the original.
+  const images = shortened || (!compact && paired && row !== baseline && row !== exact) ? [baseline, row] : [row]
   const max = Math.max(...rows.map((r) => r.seconds))
   const change = paired ? 100 * Math.abs(1 - row.seconds / baseline.seconds) : 0
   const difference =
@@ -302,7 +304,24 @@ function Timings({ q, compact }) {
                   ? 'The optimized decoder uses lower precision and keeps all eight steps.'
                   : 'The baseline uses the original eight-step settings.',
           ),
-        row === exact && exact?.pairs?.length > 0 && h(ExactPairs, { pairs: exact.pairs, unit }),
+        row === exact &&
+          exact?.pairs?.length > 0 &&
+          h(Pairs, {
+            pairs: exact.pairs,
+            mode: 'exact',
+            name: 'Exact',
+            unit,
+            note: 'The results matched at every step and in every saved pixel.',
+          }),
+        row === fast &&
+          fast?.pairs?.length > 0 &&
+          h(Pairs, {
+            pairs: fast.pairs,
+            mode: 'fast',
+            name: 'Fast',
+            unit,
+            note: 'Retested ' + time.format(fast.pairsAt) + ' on a warm Mac, so both took longer than the runs above.',
+          }),
         !shortened &&
           row === optimized &&
           typeof optimized?.pixelMatch === 'boolean' &&
