@@ -112,7 +112,25 @@
     "pixels": "46e771f1389a7bf66c33726223d39663d6db80d8cd87517d8a70567eb7a54911",
     "decode": 1.3713017499540001,
     "at": 1797851127476,
-    "peakMemoryBytes": 15885306314
+    "peakMemoryBytes": 15885306314,
+    "pairs": [
+     {
+      "label": "bird",
+      "baseline": 27.003987791991676,
+      "fast": 13.495148875008454
+     },
+     {
+      "label": "poster",
+      "baseline": 27.74461258298834,
+      "fast": 13.470551457998226
+     },
+     {
+      "label": "rain",
+      "baseline": 28.14697487500962,
+      "fast": 14.261298792000161
+     }
+    ],
+    "pairsAt": 1798354541051
    },
    {
     "name": "Preview",

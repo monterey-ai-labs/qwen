@@ -6,6 +6,8 @@ How fast can a Mac generate an image with the 4-bit model? Compare timed runs on
 
 Want to change something? Fork it and open a pull request. If it works in the browser, it merges by itself and is live a couple of minutes later. More in [AGENTS.md](AGENTS.md).
 
+Fast mode makes an image in half the time (2.01× in the [latest test](tools/qwen/README.md)) by doing four steps instead of eight, which changes some details. Exact mode keeps every pixel and is about 3% faster.
+
 This is the timing chart from the post, with every run behind it and the scripts that made the images.
 
 ## Where things are
